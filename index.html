@@ -256,6 +256,8 @@ p{margin:0}
 .vopt span{font-size:.78rem;color:var(--muted)}
 .vopt:hover{background:var(--surface-2)}
 .vopt[aria-checked="true"]{border-color:var(--fg);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--fg)}
+.intro{display:flex;flex-direction:column;gap:12px}
+.introtxt{font-size:1rem;line-height:1.7;color:var(--fg);max-width:62ch}
 .custom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .custom label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);font-weight:600}
 .custom input{width:100%;font-variant-numeric:tabular-nums}
@@ -714,6 +716,7 @@ const I={
  favAdd:["Favorilere ekle","Add to favourites"],favDel:["Favorilerden çıkar","Remove from favourites"],
  up:["Yukarı taşı","Move up"],down:["Aşağı taşı","Move down"],
  noFav:["Henüz favorin yok. Bir kartın sağ üstündeki yıldıza dokunarak ekleyebilirsin.","No favourites yet. Tap the star at the top right of a card to add one."],
+ introTitle:["Sesli anlatım","Audio guide"],introStop:["Anlatımı durdur","Stop the guide"],introBy:["Nasıl yapılacağını Emel anlatıyor","Ava explains how it works"],
  deviceVoice:["Cihazın sesi","Device voice"],deviceVoiceD:["Telefonun kendi sesi","Your phone's own voice"],
  watch:["Nasıl yapılır videosu","How-to video"],inEnglish:["İngilizce","English"],onYT:["YouTube'da açılır","Opens on YouTube"],
  ordHint:["Okları kullanarak sırayı değiştir. Favoriler her zaman en üstte durur.","Use the arrows to change the order. Favourites always stay on top."],
@@ -829,6 +832,24 @@ function closeVideo(){$("#vframe").innerHTML="";$("#vidmodal").hidden=true;if(vi
 $("#vclose").addEventListener("click",closeVideo);
 $("#vidmodal").addEventListener("click",e=>{if(e.target.id==="vidmodal")closeVideo()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#vidmodal").hidden)closeVideo()});
+/* Egzersiz anlatımları (yazılı + ses/anlatim/<dil>/<id>.mp3; TR Emel, EN Ava). Kaynak: anlatim.json, anlatim_uret.py */
+const ANL={"kutu": ["Kutu nefese hoş geldin. Bu egzersizde dört eşit adım var. Önce burnundan dört saniye nefes alacağız. Sonra ciğerlerin doluyken dört saniye tutacağız. Ardından ağzından yavaşça, dört saniyede vereceğiz. Son olarak ciğerlerin boşken dört saniye bekleyeceğiz. Omuzların gevşek, nefesin karnından olsun. Zorlanırsan süreleri üç saniyeye indirebilirsin.", "Welcome to box breathing. There are four equal steps. First, we breathe in through the nose for four seconds. Then we hold, lungs full, for four seconds. Next, we breathe out slowly through the mouth for four seconds. Finally, we rest with empty lungs for four seconds. Keep your shoulders soft and breathe from the belly. If it feels hard, shorten each step to three seconds."], "478": ["Dört yedi sekiz nefesi, özellikle uykuya geçerken ve kaygılı anlarda yardımcı olur. Dilinin ucunu üst ön dişlerinin hemen arkasına yerleştir. Burnundan sessizce dört saniye nefes al. Nefesini yedi saniye tut. Sonra ağzından, hafif bir hışırtıyla sekiz saniyede ver. İlk günlerde dört tur yeterli. Başın dönerse dur ve normal nefesine dön.", "Four seven eight breathing helps especially when falling asleep or in anxious moments. Rest the tip of your tongue just behind your upper front teeth. Breathe in quietly through the nose for four seconds. Hold for seven seconds. Then breathe out through the mouth with a soft whoosh for eight seconds. Four rounds are enough in the first days. If you feel dizzy, stop and breathe normally."], "567": ["Beş altı yedi dengesinde nefesi her adımda biraz uzatıyoruz. Burnundan, karnını doldurarak beş saniye nefes al. Altı saniye tut. Sonra ağzından, kontrollü biçimde yedi saniyede ver. Verişin alıştan uzun olması gevşemeyi derinleştirir. Sona doğru hızlanmamaya dikkat et.", "In the five six seven balance, each step is a little longer. Breathe in through the nose for five seconds, filling the belly. Hold for six seconds. Then breathe out through the mouth, controlled, for seven seconds. An exhale longer than the inhale deepens relaxation. Take care not to speed up towards the end."], "rez": ["Rezonans nefesinde dakikada yaklaşık beş buçuk kez nefes alıyoruz. Burnundan beş buçuk saniye yumuşakça nefes al, sonra yine burnundan beş buçuk saniyede ver. Arada durmadan, bir dalga gibi akmasına izin ver. Zorlamadan ve sessizce nefes al. En iyi etkiyi beş dakika ve üzerinde hissedersin.", "In resonance breathing we take about five and a half breaths per minute. Breathe in softly through the nose for five and a half seconds, then out through the nose for five and a half seconds. Don't pause in between; let it flow like a wave. Breathe quietly, without forcing. You'll feel the best effect after five minutes or more."], "sigh": ["Fizyolojik iç çekiş, ani gerginlikte birkaç turda rahatlamanın en hızlı yollarından biri. Burnundan iki saniye derin bir nefes al. Hemen ardından, yine burnundan, bir saniyelik kısa bir ek nefes daha al. Sonra ağzından, ciğerlerin tamamen boşalana kadar altı saniyede ver. Bir ila üç dakika yeterli.", "The physiological sigh is one of the fastest ways to calm sudden stress in just a few rounds. Take a deep breath in through the nose for two seconds. Right after, take one more short sip of air through the nose for one second. Then breathe out through the mouth for six seconds until your lungs are completely empty. One to three minutes is enough."], "ucgen": ["Üçgen nefes, kutu nefesin beklemesiz hali ve yeni başlayanlar için rahat bir giriş. Burnundan dört saniye nefes al. Dört saniye tut. Ağzından dört saniyede ver. Üç kenar da eşit. Rahatladıkça süreleri beş saniyeye çıkarabilirsin.", "Triangle breathing is box breathing without the empty rest, an easy start for beginners. Breathe in through the nose for four seconds. Hold for four seconds. Breathe out through the mouth for four seconds. All three sides are equal. As it gets easier, you can move up to five seconds."], "uzun": ["Uzun veriş egzersizinde nefes verişini, alışın iki katı kadar uzun tutuyoruz. Burnundan dört saniye nefes al. Sonra dudaklarını mum üfler gibi büzerek, ağzından sekiz saniyede yavaşça ver. Verişin baştan sona eşit akmasına dikkat et. Bu teknik nabzını sakinleştirmek için idealdir.", "In the long exhale, we make the out-breath twice as long as the in-breath. Breathe in through the nose for four seconds. Then purse your lips as if blowing out a candle and breathe out slowly through the mouth for eight seconds. Keep the flow even from start to finish. It's ideal for calming your pulse."], "esit": ["Eşit nefes, yoga geleneğinden gelen dengeleyici bir teknik. Burnundan dört saniye nefes al, yine burnundan dört saniyede ver. Alış ve veriş eşit uzunlukta olsun. Rahat hissediyorsan her ikisini beş ya da altı saniyeye uzatabilirsin.", "Equal breathing is a balancing technique from the yoga tradition. Breathe in through the nose for four seconds, and out through the nose for four seconds. Keep the inhale and exhale the same length. If it feels comfortable, you can lengthen both to five or six seconds."], "ari": ["Bhramari, yani birlik bilinci nefesi. Arı nefesi olarak da bilinir. Rahat otur ve gözlerini kapat. Burnundan dört saniye nefes al. Nefes verirken dudakların kapalı, dişlerin hafif aralık olsun ve sekiz saniye boyunca bir arı gibi hafifçe vızılda. İstersen işaret parmaklarınla kulak kepçelerini kapatabilirsin. Titreşimi başında ve göğsünde hisset.", "Bhramari, the unity breath, also known as bee breath. Sit comfortably and close your eyes. Breathe in through the nose for four seconds. As you breathe out, keep your lips closed and teeth slightly apart, and hum softly like a bee for eight seconds. You can gently close your ears with your index fingers. Feel the vibration in your head and chest."], "kapal": ["Kapalabhati, ateş nefesi, zihni uyandıran ve enerji veren bir teknik. Dik otur, omuzların gevşek olsun. Her tık sesinde karnını hızla içe çekerek burnundan kuvvetli bir nefes ver. Nefes alışı düşünme, karnını bıraktığında kendiliğinden olur. Otuz hızlı verişten sonra burnundan dört saniye derin nefes al, on saniye tut, altı saniyede yavaşça ver ve on beş saniye serbestçe nefes al. Mide boşken yap ve başın dönerse dur. Hamilelikte, yüksek tansiyon ya da kalp rahatsızlığında yapma.", "Kapalabhati, the breath of fire, wakes up the mind and gives energy. Sit tall with relaxed shoulders. On each click, snap your belly in and breathe out sharply through the nose. Don't think about the inhale; it happens on its own when the belly releases. After thirty quick exhales, breathe in deeply through the nose for four seconds, hold for ten, breathe out slowly for six, and breathe freely for fifteen seconds. Practise on an empty stomach and stop if you feel dizzy. Avoid it during pregnancy, or with high blood pressure or a heart condition."], "diyafram": ["Diyafram nefesinde bir elini göğsüne, diğerini karnına koy. Burnundan dört saniye nefes al ve sadece karnındaki elin yükselsin. İki saniye tut. Sonra ağzından altı saniyede ver ve karnını hafifçe içeri çek. Göğsündeki el neredeyse hareketsiz kalsın. Bu teknik, tıslama testine de en iyi hazırlıktır.", "For diaphragmatic breathing, place one hand on your chest and the other on your belly. Breathe in through the nose for four seconds and let only the belly hand rise. Hold for two seconds. Then breathe out through the mouth for six seconds, drawing the belly gently in. Keep the chest hand almost still. It's also the best preparation for the hiss test."], "ozel": ["Kendi ritminde süreleri sen belirliyorsun. Al, tut, ver ve bekle sürelerini saniye olarak yaz; sıfır yazdığın adım atlanır. Uygulama seni bu sürelerle adım adım yönlendirir. Rahat bir ritimle başla, zamanla verişi biraz daha uzatmayı dene.", "In your own rhythm, you set the timings. Enter the in, hold, out and rest times in seconds; any step set to zero is skipped. The app then guides you step by step. Start with a comfortable rhythm and, over time, try making the exhale a little longer."]};
+const ANL_SN={"tr": {"kutu": 32, "478": 30, "567": 24, "rez": 24, "sigh": 23, "ucgen": 21, "uzun": 23, "esit": 19, "ari": 29, "kapal": 38, "diyafram": 26, "ozel": 20}, "en": {"kutu": 27, "478": 27, "567": 22, "rez": 23, "sigh": 22, "ucgen": 20, "uzun": 20, "esit": 18, "ari": 26, "kapal": 39, "diyafram": 24, "ozel": 18}};
+let introOn=null;
+function introHTML(id){
+  const tx=ANL[id]; if(!tx)return "";
+  const sn=(ANL_SN[lang]||{})[id]||0;
+  return `<div class="intro"><button class="vidbtn" id="introbtn" aria-label="${introOn===id?t("introStop"):t("introTitle")}"><span class="pl" aria-hidden="true">${ic(introOn===id?"pause":"play")}</span><span class="vt"><b>${t("introTitle")}${sn?" · "+mmss(sn):""}</b><span class="note">${t("introBy")}</span></span></button><p class="introtxt">${esc(tx[LI()])}</p></div>`;
+}
+function updIntro(){const b=$("#introbtn");if(!b)return;b.querySelector(".pl").innerHTML=ic(introOn?"pause":"play");b.setAttribute("aria-label",introOn?t("introStop"):t("introTitle"))}
+function playIntro(id){
+  unlockAudio();
+  if(introOn===id){hush();return}
+  hush(); if(!voiceEl)return;
+  introOn=id;
+  try{voiceEl.onended=()=>{introOn=null;updIntro()};voiceEl.src="ses/anlatim/"+lang+"/"+id+".mp3";voiceEl.play().catch(()=>{introOn=null;updIntro()})}catch(e){introOn=null}
+  updIntro();
+}
 const exName=(id,fb)=>{const e=EX.find(x=>x.id===id);return e?X(e.ad):(fb||id)};
 const SURE=[1,3,5,10,15];
 const fmt=(n,d=1)=>Number(n).toLocaleString(loc(),{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -935,7 +956,7 @@ function say(text,force){
   const rv=curRV();
   if(rv!=="device"){
     const pk=packs[rv];
-    if(pk&&pk[text]&&voiceEl){try{if(!voiceEl.paused)voiceEl.pause();voiceEl.src=pk[text];voiceEl.play().catch(()=>{})}catch(e){}return}
+    if(pk&&pk[text]&&voiceEl){try{if(introOn){introOn=null;updIntro()}voiceEl.onended=null;if(!voiceEl.paused)voiceEl.pause();voiceEl.src=pk[text];voiceEl.play().catch(()=>{})}catch(e){}return}
     if(!pk)loadPack(rv);
   }
   if(tts){tts.speak(text,{language:lang,voice:ttsVoice,rate:.9}).catch(()=>{});return}
@@ -948,7 +969,7 @@ function say(text,force){
     ss.speak(u)}}catch(e){}
 }
 let lastU=null;
-function hush(){try{voiceEl&&voiceEl.pause()}catch(e){}try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function hush(){try{if(voiceEl){voiceEl.pause();voiceEl.onended=null}}catch(e){}if(introOn){introOn=null;updIntro()}try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 (async()=>{try{if(window.claude&&window.claude.use){tts=await window.claude.use("tts");if(tts&&cur&&!$("#setup").hidden)openSetup(cur.id)}}catch(e){}})();
 try{speechSynthesis.addEventListener("voiceschanged",()=>{if(cur&&!$("#setup").hidden)openSetup(cur.id)})}catch(e){}
 function vib(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
@@ -1046,9 +1067,9 @@ function openSetup(id,scroll){
   s.innerHTML=`<h2 id="setup-title">${esc(X(cur.ad))}</h2><span class="nums">${numsTxt(p)} ${t("sec")} · ${F.cycle(fmt(cyc,cyc%1?1:0))}</span>
    ${rhythmHTML(p)}
    <p class="note" style="font-size:1rem">${esc(X(cur.ds))}</p>
+   ${introHTML(cur.id)}
    ${vidButton(cur.id)}
    ${cur.ozel?`<div class="custom">${t("customLbl").map((n,i)=>`<label for="oz${i}">${n} (${t("sec")})<input id="oz${i}" type="number" min="0" max="30" step="0.5" value="${p[i][1]}"></label>`).join("")}</div>`:""}
-   <ul class="howto">${X(cur.nasil).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
    <div class="row"><span class="lbl">${t("duration")}</span><div class="chips" id="durchips">${SURE.map(d=>`<button class="chip" data-d="${d}" aria-pressed="${d===dur}">${d} ${t("min")}</button>`).join("")}</div></div>
    <div class="row">
      <label class="switch" for="vo"><input type="checkbox" id="vo" ${voiceOn?"checked":""}> ${t("voiceGuide")}</label>
@@ -1069,6 +1090,7 @@ function openSetup(id,scroll){
   loadPack(curRV());
   $("#cx").addEventListener("click",closeSheet);
   const vb=$("#vidbtn"); if(vb)vb.addEventListener("click",()=>openVideo(vb.dataset.v));
+  const ib=$("#introbtn"); if(ib)ib.addEventListener("click",()=>playIntro(cur.id));
   $("#go").addEventListener("click",()=>{unlockAudio();closeSheet();start(cur)});
 }
 
@@ -1530,6 +1552,7 @@ function openSheet(){
 }
 function closeSheet(){
   if($("#sheet").hidden)return;
+  if(introOn)hush();
   $("#sheet").hidden=true;$("#setup").hidden=true;
   if($("#session").hidden)document.body.style.overflow="";
   if(sheetReturn&&sheetReturn.focus&&document.contains(sheetReturn))sheetReturn.focus();
@@ -1630,7 +1653,7 @@ $("#h-other").addEventListener("click",()=>{location.hash="egzersiz";show("egzer
 function renderAll(){renderList();renderHiss();renderRapor();renderHome()}
 
 /* ---------- Sürüm etiketi ---------- */
-const VER="8 · 28.11.2026";
+const VER="9 · 29.11.2026";
 {
 }
 const _apply=applyLang;
