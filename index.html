@@ -716,8 +716,9 @@ const I={
  favAdd:["Favorilere ekle","Add to favourites"],favDel:["Favorilerden çıkar","Remove from favourites"],
  up:["Yukarı taşı","Move up"],down:["Aşağı taşı","Move down"],
  noFav:["Henüz favorin yok. Bir kartın sağ üstündeki yıldıza dokunarak ekleyebilirsin.","No favourites yet. Tap the star at the top right of a card to add one."],
+ introByDev:["Cihazının sesiyle anlatılır","Read aloud by your device voice"],
  introTitle:["Sesli anlatım","Audio guide"],introStop:["Anlatımı durdur","Stop the guide"],introBy:["Nasıl yapılacağını Emel anlatıyor","Ava explains how it works"],
- deviceVoice:["Cihazın sesi","Device voice"],deviceVoiceD:["Telefonun kendi sesi","Your phone's own voice"],
+ deviceVoice:["Cihazın sesi","Device voice"],deviceVoiceD:["Varsayılan · telefonun kendi sesi","Default · your phone's own voice"],
  watch:["Nasıl yapılır videosu","How-to video"],inEnglish:["İngilizce","English"],onYT:["YouTube'da açılır","Opens on YouTube"],
  ordHint:["Okları kullanarak sırayı değiştir. Favoriler her zaman en üstte durur.","Use the arrows to change the order. Favourites always stay on top."],
  ver:["Sürüm","Version"],
@@ -838,14 +839,20 @@ const ANL_SN={"tr": {"kutu": 32, "478": 30, "567": 24, "rez": 24, "sigh": 23, "u
 let introOn=null;
 function introHTML(id){
   const tx=ANL[id]; if(!tx)return "";
-  const sn=(ANL_SN[lang]||{})[id]||0;
-  return `<div class="intro"><button class="vidbtn" id="introbtn" aria-label="${introOn===id?t("introStop"):t("introTitle")}"><span class="pl" aria-hidden="true">${ic(introOn===id?"pause":"play")}</span><span class="vt"><b>${t("introTitle")}${sn?" · "+mmss(sn):""}</b><span class="note">${t("introBy")}</span></span></button><p class="introtxt">${esc(tx[LI()])}</p></div>`;
+  const sn=(ANL_SN[lang]||{})[id]||0, dev=curRV()==="device";
+  return `<div class="intro"><button class="vidbtn" id="introbtn" aria-label="${introOn===id?t("introStop"):t("introTitle")}"><span class="pl" aria-hidden="true">${ic(introOn===id?"pause":"play")}</span><span class="vt"><b>${t("introTitle")}${sn?" · "+(dev?"~":"")+mmss(sn):""}</b><span class="note">${dev?t("introByDev"):t("introBy")}</span></span></button><p class="introtxt">${esc(tx[LI()])}</p></div>`;
 }
 function updIntro(){const b=$("#introbtn");if(!b)return;b.querySelector(".pl").innerHTML=ic(introOn?"pause":"play");b.setAttribute("aria-label",introOn?t("introStop"):t("introTitle"))}
 function playIntro(id){
   unlockAudio();
   if(introOn===id){hush();return}
-  hush(); if(!voiceEl)return;
+  hush();
+  if(curRV()==="device"){
+    introOn=id; updIntro();
+    deviceSpeak(ANL[id][LI()],()=>{if(introOn===id){introOn=null;updIntro()}});
+    return;
+  }
+  if(!voiceEl)return;
   introOn=id;
   try{voiceEl.onended=()=>{introOn=null;updIntro()};voiceEl.src="ses/anlatim/"+lang+"/"+id+".mp3";voiceEl.play().catch(()=>{introOn=null;updIntro()})}catch(e){introOn=null}
   updIntro();
@@ -909,7 +916,9 @@ const RV={
      ["en-emma","Emma",["Kadın · berrak","Female · clear"]],["en-brian","Brian",["Erkek · rahat","Male · easygoing"]]]
 };
 const packs={}, packLoading={};
-function curRV(){const l=RV[lang];let v=ls.get("rv-"+lang,l[0][0]);if(v!=="device"&&!l.some(x=>x[0]===v))v=l[0][0];return v}
+// Varsayılan konuşmacı cihazın sesi (kullanıcı isteği, 29.11.2026). Daha önce yapılmış seçim bir kez cihaz sesine çevrilir.
+if(!ls.get("rv-cihaz",false)){ls.set("rv-tr","device");ls.set("rv-en","device");ls.set("rv-cihaz",true)}
+function curRV(){const l=RV[lang];let v=ls.get("rv-"+lang,"device");if(v!=="device"&&!l.some(x=>x[0]===v))v="device";return v}
 function loadPack(id){
   if(!id||id==="device")return Promise.resolve(null);
   if(packs[id])return Promise.resolve(packs[id]);
@@ -959,14 +968,19 @@ function say(text,force){
     if(pk&&pk[text]&&voiceEl){try{if(introOn){introOn=null;updIntro()}voiceEl.onended=null;if(!voiceEl.paused)voiceEl.pause();voiceEl.src=pk[text];voiceEl.play().catch(()=>{})}catch(e){}return}
     if(!pk)loadPack(rv);
   }
-  if(tts){tts.speak(text,{language:lang,voice:ttsVoice,rate:.9}).catch(()=>{});return}
+  deviceSpeak(text);
+}
+function deviceSpeak(text,onDone){
+  const done=()=>{if(onDone){const f=onDone;onDone=null;f()}};
+  if(tts){tts.speak(text,{language:lang,voice:ttsVoice,rate:.9}).then(done,done);return}
   try{if("speechSynthesis" in window){
     const ss=speechSynthesis;
     if(ss.speaking||ss.pending)ss.cancel();
     const u=new SpeechSynthesisUtterance(text);const v=pickSS();if(v)u.voice=v;u.lang=v?v.lang:(lang==="en"?"en-GB":"tr-TR");
-    u.rate=.88;u.pitch=1;u.volume=1;lastU=u;
+    u.rate=.88;u.pitch=1;u.volume=1;u.onend=done;u.onerror=done;lastU=u;
     try{ss.resume()}catch(e){}
-    ss.speak(u)}}catch(e){}
+    ss.speak(u);return}}catch(e){}
+  done();
 }
 let lastU=null;
 function hush(){try{if(voiceEl){voiceEl.pause();voiceEl.onended=null}}catch(e){}if(introOn){introOn=null;updIntro()}try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
@@ -975,7 +989,7 @@ try{speechSynthesis.addEventListener("voiceschanged",()=>{if(cur&&!$("#setup").h
 function vib(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 function voicePicker(){
   const cur=curRV();
-  return `<div class="voices" id="rvchips" role="radiogroup" aria-label="${t("voice")}">${RV[lang].map(([id,n,d])=>`<button class="vopt" role="radio" data-rv="${id}" aria-checked="${id===cur}"><b>${n}</b><span>${d[LI()]}</span></button>`).join("")}<button class="vopt" role="radio" data-rv="device" aria-checked="${cur==="device"}"><b>${t("deviceVoice")}</b><span>${t("deviceVoiceD")}</span></button></div>`;
+  return `<div class="voices" id="rvchips" role="radiogroup" aria-label="${t("voice")}"><button class="vopt" role="radio" data-rv="device" aria-checked="${cur==="device"}"><b>${t("deviceVoice")}</b><span>${t("deviceVoiceD")}</span></button>${RV[lang].map(([id,n,d])=>`<button class="vopt" role="radio" data-rv="${id}" aria-checked="${id===cur}"><b>${n}</b><span>${d[LI()]}</span></button>`).join("")}</div>`;
 }
 function voicePickerOld(){
   if(tts)return `<div class="chips" id="vchips">${TTSV.map((v,i)=>`<button class="chip" data-tv="${v}" aria-pressed="${v===ttsVoice}">${t("voices")[i]}</button>`).join("")}</div>`;
@@ -1086,7 +1100,9 @@ function openSetup(id,scroll){
   const vs=$("#vsel"); if(vs)vs.addEventListener("change",()=>{ls.set("ssv-"+lang,vs.value);say(t("previewSay"),true)});
   const vt=$("#vtest"); if(vt)vt.addEventListener("click",previewVoice);
   s.querySelectorAll("#rvchips .vopt").forEach(c=>c.addEventListener("click",()=>{ls.set("rv-"+lang,c.dataset.rv);
-    s.querySelectorAll("#rvchips .vopt").forEach(x=>x.setAttribute("aria-checked",x===c?"true":"false"));previewVoice()}));
+    s.querySelectorAll("#rvchips .vopt").forEach(x=>x.setAttribute("aria-checked",x===c?"true":"false"));
+    const it=$(".intro");if(it){const n=document.createElement("div");n.innerHTML=introHTML(cur.id);it.replaceWith(n.firstElementChild);const nb=$("#introbtn");if(nb)nb.addEventListener("click",()=>playIntro(cur.id))}
+    previewVoice()}));
   loadPack(curRV());
   $("#cx").addEventListener("click",closeSheet);
   const vb=$("#vidbtn"); if(vb)vb.addEventListener("click",()=>openVideo(vb.dataset.v));
@@ -1653,7 +1669,7 @@ $("#h-other").addEventListener("click",()=>{location.hash="egzersiz";show("egzer
 function renderAll(){renderList();renderHiss();renderRapor();renderHome()}
 
 /* ---------- Sürüm etiketi ---------- */
-const VER="9 · 29.11.2026";
+const VER="10 · 29.11.2026";
 {
 }
 const _apply=applyLang;
