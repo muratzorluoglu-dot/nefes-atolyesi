@@ -258,6 +258,9 @@ p{margin:0}
 .vopt[aria-checked="true"]{border-color:var(--fg);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--fg)}
 .intro{display:flex;flex-direction:column;gap:12px}
 .introtxt{font-size:1rem;line-height:1.7;color:var(--fg);max-width:62ch}
+.shareimg{width:100%;max-width:340px;align-self:center;border-radius:18px;box-shadow:var(--shadow);aspect-ratio:4/5;background:var(--surface-2)}
+.sharetxt{width:100%;font:inherit;font-size:.9rem;padding:12px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--bg);color:var(--fg);resize:vertical}
+.sechead .btn{align-self:flex-end}
 .custom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .custom label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);font-weight:600}
 .custom input{width:100%;font-variant-numeric:tabular-nums}
@@ -391,6 +394,7 @@ td.r,th.r{text-align:right}
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
     <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 0 1 0 16z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 11H5v9h14v-9h-1"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="var(--halo)" stroke="none"/><circle cx="16" cy="16" r="10" fill="var(--orb-2)" stroke="none" opacity=".7"/><circle cx="16" cy="16" r="6" fill="var(--orb)" stroke="none"/></symbol>
   </defs>
@@ -514,7 +518,7 @@ td.r,th.r{text-align:right}
 
       <!-- Hedef ve ilerleme -->
       <section id="v-gecmis" hidden>
-        <div class="sechead"><div><p class="eyebrow" data-i="repEyebrow"></p><h1 class="h2" style="font-size:var(--fs-display);font-weight:300" data-i="navRep"></h1></div></div>
+        <div class="sechead"><div><p class="eyebrow" data-i="repEyebrow"></p><h1 class="h2" style="font-size:var(--fs-display);font-weight:300" data-i="navRep"></h1></div><button class="btn" id="sharebtn"><svg class="i sm"><use href="#i-share"/></svg><span data-i="shareBtn"></span></button></div>
         <div class="stack">
           <div class="panel">
             <div class="row" style="justify-content:space-between">
@@ -570,6 +574,25 @@ td.r,th.r{text-align:right}
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="setup-title">
     <button class="iconbtn sheet-x" id="sheetx"><svg class="i"><use href="#i-x"/></svg></button>
     <div id="setup" hidden></div>
+  </div>
+</div>
+
+<div class="sheet" id="sharesheet" hidden>
+  <div class="sheet-bg" id="sharebg"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <button class="iconbtn sheet-x" id="sharex"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="stack" style="gap:16px">
+      <h2 id="share-title" style="font-size:clamp(1.5rem,1.3rem + 1vw,2rem);font-weight:300;padding-right:44px" data-i="shareTitle"></h2>
+      <div class="chips" id="shareper"></div>
+      <img id="shareimg" class="shareimg" alt="">
+      <div class="startrow">
+        <button class="btn pri" id="sharego"><svg class="i sm"><use href="#i-share"/></svg><span data-i="shareSend"></span></button>
+        <button class="btn" id="sharesave"><span data-i="shareSave"></span></button>
+        <button class="btn ghost" id="sharecopy"><span data-i="shareCopy"></span></button>
+      </div>
+      <textarea id="sharetxt" class="sharetxt" rows="9" readonly hidden></textarea>
+      <p class="note" id="sharemsg" aria-live="polite"></p>
+    </div>
   </div>
 </div>
 
@@ -716,6 +739,11 @@ const I={
  favAdd:["Favorilere ekle","Add to favourites"],favDel:["Favorilerden çıkar","Remove from favourites"],
  up:["Yukarı taşı","Move up"],down:["Aşağı taşı","Move down"],
  noFav:["Henüz favorin yok. Bir kartın sağ üstündeki yıldıza dokunarak ekleyebilirsin.","No favourites yet. Tap the star at the top right of a card to add one."],
+ shareBtn:["Paylaş","Share"],shareTitle:["İlerlemeni paylaş","Share your progress"],shareSend:["Paylaş","Share"],shareSave:["Görseli kaydet","Save image"],shareCopy:["Metni kopyala","Copy text"],
+ shareHead:["İlerlemem","My progress"],shareTotal:["nefes çalışması","of breathing practice"],shareActive:["aktif gün","active days"],shareTop:["En çok","Most practised"],
+ shareFile:["nefes-ilerleme","breath-progress"],shareAlt:["Seçili dönemin ilerleme kartı","Progress card for the selected period"],
+ shareSaved:["Görsel hazır.","Image ready."],shareCopied:["Özet kopyalandı.","Summary copied."],shareSelect:["Metni seçip kopyalayabilirsin.","Select the text to copy it."],
+ shareFail:["Paylaşılamadı, Görseli kaydet ile dene.","Couldn't share; try Save image."],shareHostNo:["Bu uygulama dosya kaydedemiyor; sayfayı tarayıcıda aç.","This app can't save files; open the page in a browser."],
  introByDev:["Cihazının sesiyle anlatılır","Read aloud by your device voice"],
  introTitle:["Sesli anlatım","Audio guide"],introStop:["Anlatımı durdur","Stop the guide"],introBy:["Nasıl yapılacağını Emel anlatıyor","Ava explains how it works"],
  deviceVoice:["Cihazın sesi","Device voice"],deviceVoiceD:["Varsayılan · telefonun kendi sesi","Default · your phone's own voice"],
@@ -1401,7 +1429,7 @@ function delta(now,prev,unit){
   const p=Math.round((now-prev)/prev*100);
   return `<span class="d ${p>0?"up":p<0?"down":""}">${p>0?"+":""}${p}%</span> <span class="note">${unit}</span>`;
 }
-let per=ls.get("per","hafta"), goalOpen=false;
+let per=ls.get("per","hafta"), goalOpen=false, lastRep=null;
 function weekInfo(mon,dm){
   const g=store.ayar.gunDk*60, today=sod(new Date());
   const days=[...Array(7)].map((_,i)=>{const d=addD(mon,i),s=dm.get(dk(d))||0;return{d,s,ok:s>=g,fut:d>today,today:+d===+today}});
@@ -1496,6 +1524,7 @@ function renderRapor(){
     S2.slice().reverse().slice(0,300).map(r=>{const d=new Date(r.t);return `<tr><td>${dayTR(day(r.t))}</td><td>${WD[(d.getDay()+6)%7]}</td><td>${timeTR(r.t)}</td><td>${esc(exName(r.egz,r.ad))}${r.ptn?` <span class="note">${esc(r.ptn)}</span>`:""}</td><td class="r">${clock(r.sn)}</td></tr>`}).join("")}</tbody></table></div>`
     :`<div class="empty">${t("noSes")}</div>`;
   $("#storenote").textContent=store.db?t("storeDb"):t("storeLocal");
+  lastRep={a,b,end,nDays,ses:S2.length,tot,ptot,act:dm.size,goalDays,wHit,wN,seri,enUzun,B,eg,perLbl:PL[PERK.indexOf(per)]};
 }
 function renderSure(){
   const L3=store.ses;
@@ -1666,10 +1695,127 @@ $("#h-other").addEventListener("click",()=>{location.hash="egzersiz";show("egzer
 {const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
  if(!reduce)setInterval(()=>{orbInhale=!orbInhale;const el=$("#h-orbtxt");if(el)el.textContent=orbInhale?t("orbIn"):t("orbOut")},5000);}
 
+/* ---------- İlerlemeyi paylaş: görsel kart + yazılı özet ---------- */
+let shareBlob=null, shareURL=null, dlCap=null;
+const inClaudeView=!!(window.claude&&window.claude.use);
+(async()=>{try{if(inClaudeView)dlCap=await window.claude.use("downloads")}catch(e){}})();
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||"#000"}
+function repRange(){const R=lastRep;if(!R)return"";const last=addD(R.end,-1);return +last<=+R.a?dayTR(dk(R.a)):`${dayTR(dk(R.a))} – ${dayTR(dk(last))}`}
+function repHiss(){const R=lastRep;const P=store.hiss.filter(x=>inR(x.t,R.a,R.b));const all=store.hiss;
+  if(!all.length)return null;
+  const best=Math.max(...all.map(x=>x.sn)), first=all[0].sn;
+  return{first,best,ch:first?Math.round((best-first)/first*100):0,inPer:P.length?Math.max(...P.map(x=>x.sn)):null}}
+function shareText(){
+  const R=lastRep, A=store.ayar, h=repHiss(), top=R.eg[0];
+  const dp=R.ptot?Math.round((R.tot-R.ptot)/R.ptot*100):null;
+  const L=[`${t("brand")} · ${t("shareHead")}`,`${R.perLbl} (${repRange()})`,"",
+    `• ${t("kTot")}: ${ztxt(R.tot)}${dp!==null?` (${dp>0?"+":""}${dp}% ${t("vsPrev")})`:""}`,
+    `• ${R.ses} ${t("sessionsWord")} · ${R.act}/${R.nDays} ${t("shareActive")}`,
+    `• ${t("kDg")}: ${R.goalDays}/${R.nDays} ${t("days")} (≥ ${A.gunDk} ${t("min")})`,
+    `• ${t("kWg")}: ${R.wHit}/${R.wN} ${t("weeks")}`,
+    `• ${t("kStreak")}: ${R.seri} ${t("days")} (${t("longest")} ${R.enUzun})`];
+  if(top)L.push(`• ${t("shareTop")}: ${top.ad} (${ztxt(top.s)})`);
+  if(h)L.push(`• ${t("hissHomeTitle")}: ${fmt(h.first)} → ${fmt(h.best)} ${t("sec")}${h.ch>0?` (+${h.ch}%)`:""}`);
+  return L.join("\n");
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function drawCard(){
+  const R=lastRep; if(!R)return;
+  try{await Promise.all([document.fonts.load('300 120px "Fraunces"'),document.fonts.load('400 40px "Fraunces"'),document.fonts.load('600 30px "Manrope"'),document.fonts.load('700 26px "Manrope"')])}catch(e){}
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const C={bg:cssv("--bg"),fg:cssv("--fg"),mu:cssv("--muted"),fa:cssv("--faint"),ac:cssv("--accent"),ln:cssv("--line"),halo:cssv("--halo"),orb:cssv("--orb"),orb2:cssv("--orb-2"),sf:cssv("--surface")};
+  const DISP='"Fraunces", Georgia, serif', BODY='"Manrope", system-ui, sans-serif';
+  x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+  // organik halkalar (sağ üst)
+  [[300,C.halo,.55],[215,C.halo,.85],[140,C.orb2,.5],[86,C.orb,.9]].forEach(([r,col,a])=>{x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.arc(W-150,170,r,0,Math.PI*2);x.fill()});
+  x.globalAlpha=1;
+  const P=90;
+  // marka
+  x.fillStyle=C.halo;x.beginPath();x.arc(P+22,112,22,0,7);x.fill();x.fillStyle=C.orb;x.beginPath();x.arc(P+22,112,10,0,7);x.fill();
+  x.fillStyle=C.fg;x.font=`400 40px ${DISP}`;x.textBaseline="middle";x.fillText(t("brand"),P+60,113);
+  // dönem
+  x.textBaseline="alphabetic";
+  if("letterSpacing" in x)x.letterSpacing="4px";
+  x.fillStyle=C.mu;x.font=`700 26px ${BODY}`;x.fillText(R.perLbl.toLocaleUpperCase(loc()),P,300);
+  if("letterSpacing" in x)x.letterSpacing="0px";
+  x.font=`500 28px ${BODY}`;x.fillStyle=C.fa;x.fillText(repRange(),P,342);
+  // toplam süre
+  x.fillStyle=C.fg;x.font=`300 150px ${DISP}`;x.fillText(ztxt(R.tot),P-6,500);
+  x.fillStyle=C.mu;x.font=`500 32px ${BODY}`;x.fillText(t("shareTotal"),P,556);
+  if(R.ptot){const dp=Math.round((R.tot-R.ptot)/R.ptot*100);const s=`${dp>0?"+":""}${dp}% ${t("vsPrev")}`;
+    x.font=`700 26px ${BODY}`;const w=x.measureText(s).width+36;x.fillStyle=C.halo;rr(x,P,580,w,48,24);x.fill();x.fillStyle=C.ac;x.fillText(s,P+18,613)}
+  // dört gösterge
+  const st=[[t("kSes"),String(R.ses)],[t("kAct"),`${R.act}/${R.nDays}`],[t("kDg"),`${R.goalDays}/${R.nDays}`],[t("kStreak"),`${R.seri} ${t("days")}`]];
+  st.forEach(([k,v],i)=>{const cx=P+(i%2)*450, cy=700+Math.floor(i/2)*160;
+    x.strokeStyle=C.ln;x.lineWidth=2;x.beginPath();x.moveTo(cx,cy-46);x.lineTo(cx+400,cy-46);x.stroke();
+    if("letterSpacing" in x)x.letterSpacing="3px";x.fillStyle=C.mu;x.font=`700 22px ${BODY}`;x.fillText(k.toLocaleUpperCase(loc()),cx,cy);if("letterSpacing" in x)x.letterSpacing="0px";
+    x.fillStyle=C.fg;x.font=`300 72px ${DISP}`;x.fillText(v,cx-2,cy+76)});
+  // çubuk grafik
+  const bk=R.B.out, gx=P, gy=1000, gw=W-2*P, gh=120, n=bk.length;
+  const mx=Math.max(1,...bk.map(b=>Math.max(b.v,b.goal)))*1.1, cw=gw/n, bw=Math.max(3,Math.min(34,cw*.62));
+  bk.forEach((b,i)=>{const hh=b.v>0?Math.max(4,gh*b.v/mx):3;x.globalAlpha=b.v>=b.goal&&b.v>0?1:(b.v>0?.45:.25);x.fillStyle=b.v>0?C.ac:C.ln;rr(x,gx+i*cw+(cw-bw)/2,gy+gh-hh,bw,hh,Math.min(6,bw/2));x.fill()});
+  x.globalAlpha=1;
+  if(bk.every(b=>Math.abs(b.goal-bk[0].goal)<.01)){const gyL=gy+gh-gh*bk[0].goal/mx;x.setLineDash([10,8]);x.strokeStyle=C.fg;x.globalAlpha=.5;x.lineWidth=2;x.beginPath();x.moveTo(gx,gyL);x.lineTo(gx+gw,gyL);x.stroke();x.setLineDash([]);x.globalAlpha=1}
+  x.fillStyle=C.fa;x.font=`500 22px ${BODY}`;x.fillText(`${t("chartHead")[R.B.kind]} · ${t("goalLbl")} ${A_goalTxt(R)}`,gx,gy+gh+40);
+  // alt satır
+  const h=repHiss(), top=R.eg[0];
+  x.fillStyle=C.fg;x.font=`600 28px ${BODY}`;
+  const parts=[];if(top)parts.push(`${t("shareTop")}: ${top.ad}`);if(h)parts.push(`${t("hissHomeTitle")}: ${fmt(h.best)} ${t("sec")}${h.ch>0?` (+${h.ch}%)`:""}`);
+  parts.forEach((s,i)=>x.fillText(s,P,1268+i*0-((parts.length-1-i)*40)));
+  x.fillStyle=C.fa;x.font=`500 22px ${BODY}`;x.textAlign="right";x.fillText(dayTR(dk(new Date())),W-P,1300);x.textAlign="left";
+  return new Promise(res=>c.toBlob(b=>{shareBlob=b;if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(b);$("#shareimg").src=shareURL;res(b)},"image/png"));
+}
+function A_goalTxt(R){const A=store.ayar;return R.B.kind==="gun"?`${A.gunDk} ${t("min")}`:R.B.kind==="hafta"?`${A.gunDk*A.haftaGun} ${t("min")}`:`~${Math.round(A.gunDk*A.haftaGun*30/7)} ${t("min")}`}
+function shareFile(){return new File([shareBlob],`${t("shareFile")}-${dk(new Date())}.png`,{type:"image/png"})}
+function shareMsg(s){$("#sharemsg").textContent=s||""}
+function renderShareChips(){
+  const PL=t("per");
+  $("#shareper").innerHTML=PERK.filter(k=>k!=="ozel").map(k=>`<button class="chip" data-p="${k}" aria-pressed="${k===per}">${PL[PERK.indexOf(k)]}</button>`).join("");
+  $("#shareper").querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{per=c.dataset.p;ls.set("per",per);renderRapor();renderShareChips();shareMsg("");drawCard()}));
+}
+function setShareButtons(){
+  const canFile=!inClaudeView&&!!(navigator.canShare&&shareBlob&&(()=>{try{return navigator.canShare({files:[shareFile()]})}catch(e){return false}})());
+  $("#sharego").hidden=!(canFile||(inClaudeView&&dlCap));
+  $("#sharesave").hidden=inClaudeView&&!dlCap?true:inClaudeView;
+}
+let shareReturn=null;
+async function openShare(){
+  shareReturn=document.activeElement;
+  $("#sharesheet").hidden=false;document.body.style.overflow="hidden";
+  $("#sharex").setAttribute("aria-label",t("closeA"));shareMsg("");renderShareChips();
+  $("#shareimg").alt=t("shareAlt");
+  await drawCard();setShareButtons();
+  try{$("#sharex").focus({preventScroll:true})}catch(e){}
+}
+function closeShare(){$("#sharesheet").hidden=true;if($("#session").hidden&&$("#sheet").hidden)document.body.style.overflow="";if(shareReturn&&shareReturn.focus)shareReturn.focus()}
+$("#sharebtn").addEventListener("click",openShare);
+$("#sharex").addEventListener("click",closeShare);
+$("#sharebg").addEventListener("click",closeShare);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sharesheet").hidden)closeShare()});
+async function saveViaCap(){
+  try{await dlCap.save({filename:`${t("shareFile")}-${dk(new Date())}.png`,data:shareBlob});shareMsg(t("shareSaved"))}
+  catch(e){const c=e&&e.code;shareMsg(c==="declined"?"":c==="host_unavailable"?t("shareHostNo"):t("shareFail"))}
+}
+$("#sharego").addEventListener("click",()=>{
+  if(!shareBlob)return;
+  if(inClaudeView){if(dlCap)saveViaCap();return}
+  try{navigator.share({files:[shareFile()],title:t("brand"),text:shareText()}).catch(e=>{if(e&&e.name!=="AbortError")shareMsg(t("shareFail"))})}catch(e){shareMsg(t("shareFail"))}
+});
+$("#sharesave").addEventListener("click",()=>{
+  if(!shareBlob)return;
+  if(inClaudeView&&dlCap){saveViaCap();return}
+  const a=document.createElement("a");a.href=shareURL;a.download=shareFile().name;document.body.appendChild(a);a.click();a.remove();shareMsg(t("shareSaved"));
+});
+$("#sharecopy").addEventListener("click",()=>{
+  const txt=shareText(), ta=$("#sharetxt");
+  const fallback=()=>{ta.hidden=false;ta.value=txt;ta.focus();ta.select();shareMsg(t("shareSelect"))};
+  try{navigator.clipboard.writeText(txt).then(()=>{ta.hidden=true;shareMsg(t("shareCopied"))},fallback)}catch(e){fallback()}
+});
+
 function renderAll(){renderList();renderHiss();renderRapor();renderHome()}
 
 /* ---------- Sürüm etiketi ---------- */
-const VER="10 · 29.11.2026";
+const VER="11 · 1.12.2026";
 {
 }
 const _apply=applyLang;
