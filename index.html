@@ -261,6 +261,8 @@ p{margin:0}
 .shareimg{width:100%;max-width:340px;align-self:center;border-radius:18px;box-shadow:var(--shadow);aspect-ratio:4/5;background:var(--surface-2)}
 .sharetxt{width:100%;font:inherit;font-size:.9rem;padding:12px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--bg);color:var(--fg);resize:vertical}
 .sechead .btn{align-self:flex-end}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shr{width:40px;height:40px;color:var(--muted)}
 .custom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .custom label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);font-weight:600}
 .custom input{width:100%;font-variant-numeric:tabular-nums}
@@ -523,7 +525,7 @@ td.r,th.r{text-align:right}
           <div class="panel">
             <div class="row" style="justify-content:space-between">
               <h2 data-i="weekGoal"></h2>
-              <button class="btn small" id="goaledit" aria-expanded="false"></button>
+              <div class="row" style="gap:4px"><button class="btn small" id="goaledit" aria-expanded="false"></button><button class="iconbtn shr" data-share="hedef" data-sharelbl="sec_hedef"><svg class="i sm"><use href="#i-share"/></svg></button></div>
             </div>
             <div id="goalform" class="stack" hidden style="gap:12px">
               <div class="row"><span class="lbl" style="min-width:130px" data-i="dailyLen"></span><div class="chips" id="g-dk"></div></div>
@@ -534,7 +536,7 @@ td.r,th.r{text-align:right}
           </div>
 
           <div class="panel">
-            <h2 data-i="periodRep"></h2>
+            <div class="phead"><h2 data-i="periodRep"></h2><button class="iconbtn shr" data-share="ozet" data-sharelbl="sec_ozet"><svg class="i sm"><use href="#i-share"/></svg></button></div>
             <div class="chips" id="perchips"></div>
             <div class="row" id="customrange" hidden>
               <label class="note" for="r-from"><span data-i="from"></span> <input type="date" id="r-from" class="dateinp"></label>
@@ -545,14 +547,14 @@ td.r,th.r{text-align:right}
           </div>
 
           <div class="two">
-            <div class="panel"><h2 data-i="byHour"></h2><div id="rsaat"></div></div>
-            <div class="panel"><h2 data-i="byWd"></h2><div id="rgun"></div></div>
+            <div class="panel"><div class="phead"><h2 data-i="byHour"></h2><button class="iconbtn shr" data-share="saat" data-sharelbl="sec_saat"><svg class="i sm"><use href="#i-share"/></svg></button></div><div id="rsaat"></div></div>
+            <div class="panel"><div class="phead"><h2 data-i="byWd"></h2><button class="iconbtn shr" data-share="gun" data-sharelbl="sec_gun"><svg class="i sm"><use href="#i-share"/></svg></button></div><div id="rgun"></div></div>
           </div>
 
-          <div class="panel"><h2 data-i="byEx"></h2><div id="regz"></div></div>
-          <div class="panel"><h2 data-i="growth"></h2><p class="note" data-i="growthNote"></p><div id="rsure"></div></div>
-          <div class="panel"><h2 data-i="perf"></h2><div id="rperf"></div></div>
-          <div class="panel"><h2 data-i="sessions"></h2><div id="slist"></div></div>
+          <div class="panel"><div class="phead"><h2 data-i="byEx"></h2><button class="iconbtn shr" data-share="egz" data-sharelbl="sec_egz"><svg class="i sm"><use href="#i-share"/></svg></button></div><div id="regz"></div></div>
+          <div class="panel"><div class="phead"><h2 data-i="growth"></h2><button class="iconbtn shr" data-share="sure" data-sharelbl="sec_sure"><svg class="i sm"><use href="#i-share"/></svg></button></div><p class="note" data-i="growthNote"></p><div id="rsure"></div></div>
+          <div class="panel"><div class="phead"><h2 data-i="perf"></h2><button class="iconbtn shr" data-share="nefes" data-sharelbl="sec_nefes"><svg class="i sm"><use href="#i-share"/></svg></button></div><div id="rperf"></div></div>
+          <div class="panel"><div class="phead"><h2 data-i="sessions"></h2><button class="iconbtn shr" data-share="seans" data-sharelbl="sec_seans"><svg class="i sm"><use href="#i-share"/></svg></button></div><div id="slist"></div></div>
           <p class="note" id="storenote"></p>
         </div>
       </section>
@@ -583,6 +585,7 @@ td.r,th.r{text-align:right}
     <button class="iconbtn sheet-x" id="sharex"><svg class="i"><use href="#i-x"/></svg></button>
     <div class="stack" style="gap:16px">
       <h2 id="share-title" style="font-size:clamp(1.5rem,1.3rem + 1vw,2rem);font-weight:300;padding-right:44px" data-i="shareTitle"></h2>
+      <div class="chips" id="sharesec" aria-label="Bölüm"></div>
       <div class="chips" id="shareper"></div>
       <img id="shareimg" class="shareimg" alt="">
       <div class="startrow">
@@ -739,6 +742,12 @@ const I={
  favAdd:["Favorilere ekle","Add to favourites"],favDel:["Favorilerden çıkar","Remove from favourites"],
  up:["Yukarı taşı","Move up"],down:["Aşağı taşı","Move down"],
  noFav:["Henüz favorin yok. Bir kartın sağ üstündeki yıldıza dokunarak ekleyebilirsin.","No favourites yet. Tap the star at the top right of a card to add one."],
+ sec_ozet:["Dönem özeti","Period summary"],sec_hedef:["Hedef","Goal"],sec_saat:["Günün saatleri","Time of day"],sec_gun:["Haftanın günleri","Days of the week"],
+ sec_egz:["Egzersizler","Exercises"],sec_sure:["Süre gelişimi","Practice time"],sec_nefes:["Nefes performansı","Breathing performance"],sec_seans:["Seanslar","Sessions"],
+ shareGoalCap:["gün hedefe ulaştın","days on goal"],shareMostTime:["en çok çalıştığın saatler","when you practise most"],shareMostDay:["en çok çalıştığın gün","your most active day"],
+ shareLastHiss:["dönemin son ölçümü","latest test in period"],shareInPeriod:["dönem içinde","in this period"],shareLatest:["son seanslar","latest sessions"],
+ shareNoHiss:["Bu dönemde tıslama testi yok.","No hiss tests in this period."],shareAllBest:["Başladığından bu yana en iyi","Best since you started"],shareSinceStart:["başlangıca göre","since the start"],
+ shareSecA:["Paylaş","Share"],
  shareBtn:["Paylaş","Share"],shareTitle:["İlerlemeni paylaş","Share your progress"],shareSend:["Paylaş","Share"],shareSave:["Görseli kaydet","Save image"],shareCopy:["Metni kopyala","Copy text"],
  shareHead:["İlerlemem","My progress"],shareTotal:["nefes çalışması","of breathing practice"],shareActive:["aktif gün","active days"],shareTop:["En çok","Most practised"],
  shareFile:["nefes-ilerleme","breath-progress"],shareAlt:["Seçili dönemin ilerleme kartı","Progress card for the selected period"],
@@ -1524,7 +1533,7 @@ function renderRapor(){
     S2.slice().reverse().slice(0,300).map(r=>{const d=new Date(r.t);return `<tr><td>${dayTR(day(r.t))}</td><td>${WD[(d.getDay()+6)%7]}</td><td>${timeTR(r.t)}</td><td>${esc(exName(r.egz,r.ad))}${r.ptn?` <span class="note">${esc(r.ptn)}</span>`:""}</td><td class="r">${clock(r.sn)}</td></tr>`}).join("")}</tbody></table></div>`
     :`<div class="empty">${t("noSes")}</div>`;
   $("#storenote").textContent=store.db?t("storeDb"):t("storeLocal");
-  lastRep={a,b,end,nDays,ses:S2.length,tot,ptot,act:dm.size,goalDays,wHit,wN,seri,enUzun,B,eg,perLbl:PL[PERK.indexOf(per)]};
+  lastRep={a,b,end,nDays,ses:S2.length,tot,ptot,act:dm.size,goalDays,wHit,wN,seri,enUzun,B,eg,perLbl:PL[PERK.indexOf(per)],rs,rg,S2};
 }
 function renderSure(){
   const L3=store.ses;
@@ -1575,6 +1584,7 @@ $("#goaledit").addEventListener("click",()=>{goalOpen=!goalOpen;$("#goalform").h
 function applyLang(){
   document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
   document.querySelectorAll("[data-ih]").forEach(el=>{el.innerHTML=t(el.dataset.ih)});
+  document.querySelectorAll("[data-sharelbl]").forEach(el=>{const l=t("shareSecA")+": "+t(el.dataset.sharelbl);el.setAttribute("aria-label",l);el.title=l});
   $("#wrap").lang=lang;$("#session").lang=lang;try{document.documentElement.lang=lang}catch(e){}
   document.querySelectorAll(".langsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
 }
@@ -1695,119 +1705,204 @@ $("#h-other").addEventListener("click",()=>{location.hash="egzersiz";show("egzer
 {const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
  if(!reduce)setInterval(()=>{orbInhale=!orbInhale;const el=$("#h-orbtxt");if(el)el.textContent=orbInhale?t("orbIn"):t("orbOut")},5000);}
 
-/* ---------- İlerlemeyi paylaş: görsel kart + yazılı özet ---------- */
-let shareBlob=null, shareURL=null, dlCap=null;
+/* ---------- İlerlemeyi paylaş: her bölüm, seçili dönemle (görsel kart + yazılı özet) ---------- */
+let shareBlob=null, shareURL=null, dlCap=null, shareSec="ozet";
 const inClaudeView=!!(window.claude&&window.claude.use);
 (async()=>{try{if(inClaudeView)dlCap=await window.claude.use("downloads")}catch(e){}})();
+const SECS=["ozet","hedef","saat","gun","egz","sure","nefes","seans"];
+const secName=k=>t("sec_"+k);
 function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||"#000"}
 function repRange(){const R=lastRep;if(!R)return"";const last=addD(R.end,-1);return +last<=+R.a?dayTR(dk(R.a)):`${dayTR(dk(R.a))} – ${dayTR(dk(last))}`}
-function repHiss(){const R=lastRep;const P=store.hiss.filter(x=>inR(x.t,R.a,R.b));const all=store.hiss;
-  if(!all.length)return null;
-  const best=Math.max(...all.map(x=>x.sn)), first=all[0].sn;
-  return{first,best,ch:first?Math.round((best-first)/first*100):0,inPer:P.length?Math.max(...P.map(x=>x.sn)):null}}
-function shareText(){
-  const R=lastRep, A=store.ayar, h=repHiss(), top=R.eg[0];
-  const dp=R.ptot?Math.round((R.tot-R.ptot)/R.ptot*100):null;
-  const L=[`${t("brand")} · ${t("shareHead")}`,`${R.perLbl} (${repRange()})`,"",
-    `• ${t("kTot")}: ${ztxt(R.tot)}${dp!==null?` (${dp>0?"+":""}${dp}% ${t("vsPrev")})`:""}`,
-    `• ${R.ses} ${t("sessionsWord")} · ${R.act}/${R.nDays} ${t("shareActive")}`,
-    `• ${t("kDg")}: ${R.goalDays}/${R.nDays} ${t("days")} (≥ ${A.gunDk} ${t("min")})`,
-    `• ${t("kWg")}: ${R.wHit}/${R.wN} ${t("weeks")}`,
-    `• ${t("kStreak")}: ${R.seri} ${t("days")} (${t("longest")} ${R.enUzun})`];
-  if(top)L.push(`• ${t("shareTop")}: ${top.ad} (${ztxt(top.s)})`);
-  if(h)L.push(`• ${t("hissHomeTitle")}: ${fmt(h.first)} → ${fmt(h.best)} ${t("sec")}${h.ch>0?` (+${h.ch}%)`:""}`);
+function allHiss(){const all=store.hiss;if(!all.length)return null;const best=Math.max(...all.map(x=>x.sn)),first=all[0].sn;return{first,best,ch:first?Math.round((best-first)/first*100):0}}
+function perHiss(){const R=lastRep;const P=store.hiss.filter(x=>inR(x.t,R.a,R.b));const by=new Map();P.forEach(x=>{const k=day(x.t);by.set(k,Math.max(by.get(k)||0,x.sn))});
+  const days=[...by.keys()].sort();if(!days.length)return null;const f=by.get(days[0]),l=by.get(days[days.length-1]),b=Math.max(...P.map(x=>x.sn));
+  return{P,days,by,f,l,b,ch:f?Math.round((l-f)/f*100):0}}
+function halves(){const L=lastRep.S2;if(L.length<2)return null;const h=Math.floor(L.length/2),av=a=>a.reduce((s,x)=>s+x.sn,0)/a.length;
+  const p=av(L.slice(0,h)),q=av(L.slice(-h));return{p,q,ch:p?Math.round((q-p)/p*100):0}}
+const pctS=v=>`${v>0?"+":""}${v}%`;
+
+function shareText(sec){
+  const R=lastRep, A=store.ayar, L=[`${t("brand")} · ${secName(sec)}`,`${R.perLbl} (${repRange()})`,""];
+  const top=R.eg[0], dp=R.ptot?Math.round((R.tot-R.ptot)/R.ptot*100):null;
+  const rows=list=>list.filter(r=>r.v>0).forEach(r=>L.push(`• ${r.l}${r.s?" ("+r.s+")":""}: ${ztxt(r.v)} · ${r.c} ${t("sessionsWord")}`));
+  if(sec==="ozet"){
+    L.push(`• ${t("kTot")}: ${ztxt(R.tot)}${dp!==null?` (${pctS(dp)} ${t("vsPrev")})`:""}`,`• ${R.ses} ${t("sessionsWord")} · ${R.act}/${R.nDays} ${t("shareActive")}`,
+      `• ${t("kDg")}: ${R.goalDays}/${R.nDays} ${t("days")} (≥ ${A.gunDk} ${t("min")})`,`• ${t("kWg")}: ${R.wHit}/${R.wN} ${t("weeks")}`,`• ${t("kStreak")}: ${R.seri} ${t("days")} (${t("longest")} ${R.enUzun})`);
+    if(top)L.push(`• ${t("shareTop")}: ${top.ad} (${ztxt(top.s)})`);
+    const h=allHiss();if(h)L.push(`• ${t("hissHomeTitle")}: ${fmt(h.first)} → ${fmt(h.best)} ${t("sec")}${h.ch>0?` (+${h.ch}%)`:""}`);
+  }else if(sec==="hedef"){
+    L.push(`• ${t("kDg")}: ${R.goalDays}/${R.nDays} ${t("days")} (≥ ${A.gunDk} ${t("min")})`,`• ${t("kWg")}: ${R.wHit}/${R.wN} ${t("weeks")} (${A.haftaGun}+ ${t("days")})`,
+      `• ${t("kStreak")}: ${R.seri} ${t("days")} (${t("longest")} ${R.enUzun})`,`• ${t("kAct")}: ${R.act}/${R.nDays}`);
+  }else if(sec==="saat")rows(R.rs);
+  else if(sec==="gun")rows(R.rg);
+  else if(sec==="egz")R.eg.slice(0,10).forEach(o=>L.push(`• ${o.ad}: ${ztxt(o.s)} · ${o.c} ${t("sessionsWord")} · ${t("avg")} ${ztxt(o.s/o.c)}`));
+  else if(sec==="sure"){
+    L.push(`• ${t("kTot")}: ${ztxt(R.tot)}${dp!==null?` (${pctS(dp)} ${t("vsPrev")})`:""}`,`• ${R.ses} ${t("sessionsWord")}${R.ses?` · ${t("avg")} ${ztxt(R.tot/R.ses)}`:""}`);
+    const hv=halves();if(hv)L.push(`• ${t("sLen")}: ${ztxt(hv.p)} → ${ztxt(hv.q)} (${pctS(hv.ch)})`);
+  }else if(sec==="nefes"){
+    const p=perHiss(),h=allHiss();
+    if(p)L.push(`• ${t("pStart")}: ${fmt(p.f)} ${t("sec")}`,`• ${t("pEnd")}: ${fmt(p.l)} ${t("sec")} (${pctS(p.ch)})`,`• ${t("pBest")}: ${fmt(p.b)} ${t("sec")} · ${p.P.length} ${t("meas")}`);
+    else L.push(`• ${t("shareNoHiss")}`);
+    if(h)L.push(`• ${t("shareAllBest")}: ${fmt(h.best)} ${t("sec")}${h.ch>0?` (+${h.ch}% ${t("shareSinceStart")})`:""}`);
+  }else if(sec==="seans"){
+    R.S2.slice().reverse().slice(0,12).forEach(r=>L.push(`• ${dayShort(day(r.t))} ${timeTR(r.t)} · ${exName(r.egz,r.ad)} · ${clock(r.sn)}`));
+    if(!R.S2.length)L.push(`• ${t("noSes")}`);
+  }
   return L.join("\n");
 }
-function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-async function drawCard(){
+
+function rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function fitText(x,s,maxW){if(x.measureText(s).width<=maxW)return s;while(s.length>1&&x.measureText(s+"…").width>maxW)s=s.slice(0,-1);return s+"…"}
+async function drawCard(sec){
   const R=lastRep; if(!R)return;
   try{await Promise.all([document.fonts.load('300 120px "Fraunces"'),document.fonts.load('400 40px "Fraunces"'),document.fonts.load('600 30px "Manrope"'),document.fonts.load('700 26px "Manrope"')])}catch(e){}
-  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
-  const C={bg:cssv("--bg"),fg:cssv("--fg"),mu:cssv("--muted"),fa:cssv("--faint"),ac:cssv("--accent"),ln:cssv("--line"),halo:cssv("--halo"),orb:cssv("--orb"),orb2:cssv("--orb-2"),sf:cssv("--surface")};
-  const DISP='"Fraunces", Georgia, serif', BODY='"Manrope", system-ui, sans-serif';
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  const C={bg:cssv("--bg"),fg:cssv("--fg"),mu:cssv("--muted"),fa:cssv("--faint"),ac:cssv("--accent"),ln:cssv("--line"),halo:cssv("--halo"),orb:cssv("--orb"),orb2:cssv("--orb-2"),hold:cssv("--hold"),out:cssv("--out")};
+  const DISP='"Fraunces", Georgia, serif', BODY='"Manrope", system-ui, sans-serif', P=90, A=store.ayar;
+  const sp=v=>{if("letterSpacing" in x)x.letterSpacing=v};
   x.fillStyle=C.bg;x.fillRect(0,0,W,H);
-  // organik halkalar (sağ üst)
-  [[300,C.halo,.55],[215,C.halo,.85],[140,C.orb2,.5],[86,C.orb,.9]].forEach(([r,col,a])=>{x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.arc(W-150,170,r,0,Math.PI*2);x.fill()});
-  x.globalAlpha=1;
-  const P=90;
-  // marka
+  [[260,C.halo,.55],[185,C.halo,.85],[120,C.orb2,.5],[74,C.orb,.9]].forEach(([r,col,a])=>{x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.arc(W-130,150,r,0,7);x.fill()});x.globalAlpha=1;
   x.fillStyle=C.halo;x.beginPath();x.arc(P+22,112,22,0,7);x.fill();x.fillStyle=C.orb;x.beginPath();x.arc(P+22,112,10,0,7);x.fill();
-  x.fillStyle=C.fg;x.font=`400 40px ${DISP}`;x.textBaseline="middle";x.fillText(t("brand"),P+60,113);
-  // dönem
-  x.textBaseline="alphabetic";
-  if("letterSpacing" in x)x.letterSpacing="4px";
-  x.fillStyle=C.mu;x.font=`700 26px ${BODY}`;x.fillText(R.perLbl.toLocaleUpperCase(loc()),P,300);
-  if("letterSpacing" in x)x.letterSpacing="0px";
-  x.font=`500 28px ${BODY}`;x.fillStyle=C.fa;x.fillText(repRange(),P,342);
-  // toplam süre
-  x.fillStyle=C.fg;x.font=`300 150px ${DISP}`;x.fillText(ztxt(R.tot),P-6,500);
-  x.fillStyle=C.mu;x.font=`500 32px ${BODY}`;x.fillText(t("shareTotal"),P,556);
-  if(R.ptot){const dp=Math.round((R.tot-R.ptot)/R.ptot*100);const s=`${dp>0?"+":""}${dp}% ${t("vsPrev")}`;
-    x.font=`700 26px ${BODY}`;const w=x.measureText(s).width+36;x.fillStyle=C.halo;rr(x,P,580,w,48,24);x.fill();x.fillStyle=C.ac;x.fillText(s,P+18,613)}
-  // dört gösterge
-  const st=[[t("kSes"),String(R.ses)],[t("kAct"),`${R.act}/${R.nDays}`],[t("kDg"),`${R.goalDays}/${R.nDays}`],[t("kStreak"),`${R.seri} ${t("days")}`]];
-  st.forEach(([k,v],i)=>{const cx=P+(i%2)*450, cy=700+Math.floor(i/2)*160;
-    x.strokeStyle=C.ln;x.lineWidth=2;x.beginPath();x.moveTo(cx,cy-46);x.lineTo(cx+400,cy-46);x.stroke();
-    if("letterSpacing" in x)x.letterSpacing="3px";x.fillStyle=C.mu;x.font=`700 22px ${BODY}`;x.fillText(k.toLocaleUpperCase(loc()),cx,cy);if("letterSpacing" in x)x.letterSpacing="0px";
-    x.fillStyle=C.fg;x.font=`300 72px ${DISP}`;x.fillText(v,cx-2,cy+76)});
-  // çubuk grafik
-  const bk=R.B.out, gx=P, gy=1000, gw=W-2*P, gh=120, n=bk.length;
-  const mx=Math.max(1,...bk.map(b=>Math.max(b.v,b.goal)))*1.1, cw=gw/n, bw=Math.max(3,Math.min(34,cw*.62));
-  bk.forEach((b,i)=>{const hh=b.v>0?Math.max(4,gh*b.v/mx):3;x.globalAlpha=b.v>=b.goal&&b.v>0?1:(b.v>0?.45:.25);x.fillStyle=b.v>0?C.ac:C.ln;rr(x,gx+i*cw+(cw-bw)/2,gy+gh-hh,bw,hh,Math.min(6,bw/2));x.fill()});
-  x.globalAlpha=1;
-  if(bk.every(b=>Math.abs(b.goal-bk[0].goal)<.01)){const gyL=gy+gh-gh*bk[0].goal/mx;x.setLineDash([10,8]);x.strokeStyle=C.fg;x.globalAlpha=.5;x.lineWidth=2;x.beginPath();x.moveTo(gx,gyL);x.lineTo(gx+gw,gyL);x.stroke();x.setLineDash([]);x.globalAlpha=1}
-  x.fillStyle=C.fa;x.font=`500 22px ${BODY}`;x.fillText(`${t("chartHead")[R.B.kind]} · ${t("goalLbl")} ${A_goalTxt(R)}`,gx,gy+gh+40);
-  // alt satır
-  const h=repHiss(), top=R.eg[0];
-  x.fillStyle=C.fg;x.font=`600 28px ${BODY}`;
-  const parts=[];if(top)parts.push(`${t("shareTop")}: ${top.ad}`);if(h)parts.push(`${t("hissHomeTitle")}: ${fmt(h.best)} ${t("sec")}${h.ch>0?` (+${h.ch}%)`:""}`);
-  parts.forEach((s,i)=>x.fillText(s,P,1268+i*0-((parts.length-1-i)*40)));
+  x.fillStyle=C.fg;x.font=`400 40px ${DISP}`;x.textBaseline="middle";x.fillText(t("brand"),P+60,113);x.textBaseline="alphabetic";
+  // başlık: bölüm + dönem
+  x.fillStyle=C.fg;x.font=`400 52px ${DISP}`;x.fillText(fitText(x,secName(sec),W-2*P-260),P,250);
+  sp("4px");x.fillStyle=C.mu;x.font=`700 24px ${BODY}`;x.fillText(R.perLbl.toLocaleUpperCase(loc()),P,300);sp("0px");
+  x.font=`500 26px ${BODY}`;x.fillStyle=C.fa;x.fillText(repRange(),P,340);
+  // yardımcılar
+  const big=(v,cap,y)=>{x.fillStyle=C.fg;x.font=`300 140px ${DISP}`;x.fillText(fitText(x,v,W-2*P),P-6,y);x.fillStyle=C.mu;x.font=`500 30px ${BODY}`;x.fillText(fitText(x,cap,W-2*P),P,y+52)};
+  const chip=(s,y)=>{x.font=`700 24px ${BODY}`;const w=x.measureText(s).width+34;x.fillStyle=C.halo;rr(x,P,y,w,46,23);x.fill();x.fillStyle=C.ac;x.fillText(s,P+17,y+31)};
+  const stats=(list,y,cols)=>{const cw=(W-2*P)/cols;list.forEach(([k,v],i)=>{const cx=P+(i%cols)*cw, cy=y+Math.floor(i/cols)*150;
+    x.strokeStyle=C.ln;x.lineWidth=2;x.beginPath();x.moveTo(cx,cy-44);x.lineTo(cx+cw-36,cy-44);x.stroke();
+    sp("3px");x.fillStyle=C.mu;x.font=`700 20px ${BODY}`;x.fillText(fitText(x,k.toLocaleUpperCase(loc()),cw-40),cx,cy);sp("0px");
+    x.fillStyle=C.fg;x.font=`300 64px ${DISP}`;x.fillText(fitText(x,v,cw-40),cx-2,cy+70)})};
+  const bars=(bk,gy,gh)=>{const gx=P,gw=W-2*P,n=bk.length,mx=Math.max(1,...bk.map(b=>Math.max(b.v,b.goal)))*1.1,cw=gw/n,bw=Math.max(3,Math.min(34,cw*.62));
+    bk.forEach((b,i)=>{const hh=b.v>0?Math.max(4,gh*b.v/mx):3;x.globalAlpha=b.v>=b.goal&&b.v>0?1:(b.v>0?.45:.25);x.fillStyle=b.v>0?C.ac:C.ln;rr(x,gx+i*cw+(cw-bw)/2,gy+gh-hh,bw,hh,6);x.fill()});x.globalAlpha=1;
+    if(bk.every(b=>Math.abs(b.goal-bk[0].goal)<.01)){const yl=gy+gh-gh*bk[0].goal/mx;x.setLineDash([10,8]);x.strokeStyle=C.fg;x.globalAlpha=.5;x.lineWidth=2;x.beginPath();x.moveTo(gx,yl);x.lineTo(gx+gw,yl);x.stroke();x.setLineDash([]);x.globalAlpha=1}
+    x.fillStyle=C.fa;x.font=`500 22px ${BODY}`;x.fillText(`${t("chartHead")[R.B.kind]} · ${t("goalLbl")} ${goalTxt()}`,gx,gy+gh+40)};
+  const line=(pts,gy,gh,unit)=>{const gx=P+10,gw=W-2*P-20,n=pts.length;if(!n)return;const mx=Math.max(...pts.map(p=>p.v))*1.15||1;
+    const X=i=>n===1?gx+gw/2:gx+i*gw/(n-1), Y=v=>gy+gh-gh*v/mx;
+    x.strokeStyle=C.ln;x.lineWidth=2;x.beginPath();x.moveTo(gx,gy+gh);x.lineTo(gx+gw,gy+gh);x.stroke();
+    if(n>1){x.beginPath();x.moveTo(X(0),gy+gh);pts.forEach((p,i)=>x.lineTo(X(i),Y(p.v)));x.lineTo(X(n-1),gy+gh);x.closePath();x.globalAlpha=.14;x.fillStyle=C.ac;x.fill();x.globalAlpha=1;
+      x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(i),Y(p.v)):x.moveTo(X(i),Y(p.v)));x.strokeStyle=C.ac;x.lineWidth=5;x.lineJoin="round";x.stroke()}
+    pts.forEach((p,i)=>{x.beginPath();x.arc(X(i),Y(p.v),i===n-1?11:6,0,7);x.fillStyle=i===n-1?C.ac:C.bg;x.fill();x.lineWidth=4;x.strokeStyle=C.ac;x.stroke()});
+    x.fillStyle=C.fg;x.font=`700 28px ${BODY}`;x.textAlign="right";x.fillText(`${fmt(pts[n-1].v,pts[n-1].v<10?1:0)} ${unit}`,Math.min(X(n-1)+10,W-P),Y(pts[n-1].v)-26);
+    x.fillStyle=C.fa;x.font=`500 22px ${BODY}`;x.textAlign="left";x.fillText(pts[0].l,gx,gy+gh+36);if(n>1){x.textAlign="right";x.fillText(pts[n-1].l,gx+gw,gy+gh+36)}x.textAlign="left"};
+  const hrows=(rows,y0,rowH)=>{const mx=Math.max(1,...rows.map(r=>r.v)),top=Math.max(...rows.map(r=>r.v));
+    rows.forEach((r,i)=>{const y=y0+i*rowH;x.fillStyle=C.fg;x.font=`600 30px ${BODY}`;x.fillText(fitText(x,r.l,560),P,y);
+      if(r.s){const lw=x.measureText(fitText(x,r.l,560)).width;x.fillStyle=C.fa;x.font=`500 24px ${BODY}`;x.fillText(r.s,P+lw+14,y)}
+      x.fillStyle=r.v?C.fg:C.fa;x.font=`600 28px ${BODY}`;x.textAlign="right";x.fillText(r.v?`${ztxt(r.v)}${r.c?" · "+r.c:""}`:"–",W-P,y);x.textAlign="left";
+      x.fillStyle=C.ln;rr(x,P,y+16,W-2*P,14,7);x.fill();if(r.v){x.fillStyle=r.v===top?C.hold:C.out;rr(x,P,y+16,Math.max(14,(W-2*P)*r.v/mx),14,7);x.fill()}})};
+  const empty=()=>{x.fillStyle=C.mu;x.font=`500 34px ${BODY}`;x.fillText(t("noSes"),P,520)};
+
+  if(sec==="ozet"){
+    big(ztxt(R.tot),t("shareTotal"),500);
+    if(R.ptot)chip(`${pctS(Math.round((R.tot-R.ptot)/R.ptot*100))} ${t("vsPrev")}`,582);
+    stats([[t("kSes"),String(R.ses)],[t("kAct"),`${R.act}/${R.nDays}`],[t("kDg"),`${R.goalDays}/${R.nDays}`],[t("kStreak"),`${R.seri} ${t("days")}`]],720,2);
+    bars(R.B.out,1000,120);
+    const h=allHiss(),top=R.eg[0],parts=[];if(top)parts.push(`${t("shareTop")}: ${top.ad}`);if(h)parts.push(`${t("hissHomeTitle")}: ${fmt(h.best)} ${t("sec")}${h.ch>0?` (+${h.ch}%)`:""}`);
+    x.fillStyle=C.fg;x.font=`600 28px ${BODY}`;parts.forEach((s,i)=>x.fillText(fitText(x,s,W-2*P-200),P,1228+i*40));
+  }else if(sec==="hedef"){
+    big(`${R.goalDays}/${R.nDays}`,`${t("shareGoalCap")} (≥ ${A.gunDk} ${t("min")})`,500);
+    stats([[t("kWg"),`${R.wHit}/${R.wN}`],[t("kStreak"),`${R.seri} ${t("days")}`],[t("kAct"),`${R.act}/${R.nDays}`]],680,3);
+    // takvim: her gün bir nokta
+    const dm=daySecs(R.S2), g=A.gunDk*60, days=Math.max(1,R.nDays);
+    if(days<=70){
+      const first=R.a, off=(first.getDay()+6)%7, cells=off+days, rows=Math.ceil(cells/7), WD=t("wd");
+      const cw=(W-2*P)/7, ch=Math.min(cw,(1210-850)/rows), r=Math.min(cw,ch)*.32;
+      x.fillStyle=C.fa;x.font=`700 20px ${BODY}`;x.textAlign="center";WD.forEach((d,i)=>x.fillText(d,P+cw*i+cw/2,830));
+      for(let i=0;i<days;i++){const d=addD(first,i),s=dm.get(dk(d))||0,c=off+i,cx=P+cw*(c%7)+cw/2,cy=850+ch*Math.floor(c/7)+ch/2;
+        x.beginPath();x.arc(cx,cy,r,0,7);if(s>=g){x.fillStyle=C.ac;x.fill()}else if(s>0){x.globalAlpha=.4;x.fillStyle=C.ac;x.fill();x.globalAlpha=1}else{x.lineWidth=3;x.strokeStyle=C.ln;x.stroke()}}
+      x.textAlign="left";
+    }else bars(R.B.out,880,240);
+  }else if(sec==="saat"||sec==="gun"){
+    const rows=sec==="saat"?R.rs:R.rg;
+    if(!R.S2.length)empty();else{
+      const top=rows.slice().sort((p,q)=>q.v-p.v)[0];
+      x.fillStyle=C.fg;x.font=`300 72px ${DISP}`;x.fillText(fitText(x,top.l,W-2*P),P,480);
+      x.fillStyle=C.mu;x.font=`500 30px ${BODY}`;x.fillText(sec==="saat"?t("shareMostTime"):t("shareMostDay"),P,528);
+      hrows(rows,640,sec==="saat"?110:82);
+    }
+  }else if(sec==="egz"){
+    if(!R.eg.length)empty();else{
+      x.fillStyle=C.fg;x.font=`300 72px ${DISP}`;x.fillText(fitText(x,R.eg[0].ad,W-2*P),P,480);
+      x.fillStyle=C.mu;x.font=`500 30px ${BODY}`;x.fillText(`${t("shareTop")} · ${ztxt(R.eg[0].s)}`,P,528);
+      hrows(R.eg.slice(0,7).map(o=>({l:o.ad,v:o.s,c:o.c})),640,84);
+    }
+  }else if(sec==="sure"){
+    big(ztxt(R.tot),t("shareTotal"),500);
+    if(R.ptot)chip(`${pctS(Math.round((R.tot-R.ptot)/R.ptot*100))} ${t("vsPrev")}`,582);
+    const hv=halves();
+    stats([[t("kSes"),String(R.ses)],[t("avg"),R.ses?ztxt(R.tot/R.ses):"–"],[t("sLen"),hv?pctS(hv.ch):"–"]],730,3);
+    line(R.B.out.filter(b=>!b.fut).map(b=>({l:b.l,v:b.v})),880,260,t("min"));
+  }else if(sec==="nefes"){
+    const p=perHiss();
+    if(!p){x.fillStyle=C.mu;x.font=`500 34px ${BODY}`;x.fillText(fitText(x,t("shareNoHiss"),W-2*P),P,520);
+      const h=allHiss();if(h){x.fillStyle=C.fg;x.font=`300 96px ${DISP}`;x.fillText(`${fmt(h.best)} ${t("sec")}`,P,680);x.fillStyle=C.mu;x.font=`500 28px ${BODY}`;x.fillText(t("shareAllBest"),P,724)}}
+    else{
+      big(`${fmt(p.l)} ${t("sec")}`,t("shareLastHiss"),500);
+      if(p.days.length>1)chip(`${pctS(p.ch)} ${t("shareInPeriod")}`,582);
+      stats([[t("pStart"),`${fmt(p.f)}`],[t("pBest"),`${fmt(p.b)}`],[t("meas"),String(p.P.length)]],730,3);
+      line(p.days.map(k=>({l:dayShort(k),v:p.by.get(k)})),880,260,t("sec"));
+    }
+  }else if(sec==="seans"){
+    const L=R.S2.slice().reverse().slice(0,9);
+    if(!L.length)empty();else{
+      x.fillStyle=C.fg;x.font=`300 72px ${DISP}`;x.fillText(`${R.ses} ${t("sessionsWord")}`,P,480);
+      x.fillStyle=C.mu;x.font=`500 30px ${BODY}`;x.fillText(`${ztxt(R.tot)} · ${t("shareLatest")}`,P,528);
+      L.forEach((r,i)=>{const y=640+i*72;x.strokeStyle=C.ln;x.lineWidth=2;x.beginPath();x.moveTo(P,y-46);x.lineTo(W-P,y-46);x.stroke();
+        x.fillStyle=C.fa;x.font=`500 24px ${BODY}`;x.fillText(`${dayShort(day(r.t))} ${timeTR(r.t)}`,P,y);
+        x.fillStyle=C.fg;x.font=`600 28px ${BODY}`;x.fillText(fitText(x,exName(r.egz,r.ad),520),P+190,y);
+        x.textAlign="right";x.fillText(clock(r.sn),W-P,y);x.textAlign="left"});
+    }
+  }
   x.fillStyle=C.fa;x.font=`500 22px ${BODY}`;x.textAlign="right";x.fillText(dayTR(dk(new Date())),W-P,1300);x.textAlign="left";
-  return new Promise(res=>c.toBlob(b=>{shareBlob=b;if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(b);$("#shareimg").src=shareURL;res(b)},"image/png"));
+  return new Promise(res=>cv.toBlob(b=>{shareBlob=b;if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(b);$("#shareimg").src=shareURL;res(b)},"image/png"));
 }
-function A_goalTxt(R){const A=store.ayar;return R.B.kind==="gun"?`${A.gunDk} ${t("min")}`:R.B.kind==="hafta"?`${A.gunDk*A.haftaGun} ${t("min")}`:`~${Math.round(A.gunDk*A.haftaGun*30/7)} ${t("min")}`}
-function shareFile(){return new File([shareBlob],`${t("shareFile")}-${dk(new Date())}.png`,{type:"image/png"})}
+function goalTxt(){const A=store.ayar,k=lastRep.B.kind;return k==="gun"?`${A.gunDk} ${t("min")}`:k==="hafta"?`${A.gunDk*A.haftaGun} ${t("min")}`:`~${Math.round(A.gunDk*A.haftaGun*30/7)} ${t("min")}`}
+function shareFile(){return new File([shareBlob],`${t("shareFile")}-${shareSec}-${dk(new Date())}.png`,{type:"image/png"})}
 function shareMsg(s){$("#sharemsg").textContent=s||""}
 function renderShareChips(){
   const PL=t("per");
-  $("#shareper").innerHTML=PERK.filter(k=>k!=="ozel").map(k=>`<button class="chip" data-p="${k}" aria-pressed="${k===per}">${PL[PERK.indexOf(k)]}</button>`).join("");
-  $("#shareper").querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{per=c.dataset.p;ls.set("per",per);renderRapor();renderShareChips();shareMsg("");drawCard()}));
+  $("#sharesec").innerHTML=SECS.map(k=>`<button class="chip" data-s="${k}" aria-pressed="${k===shareSec}">${secName(k)}</button>`).join("");
+  $("#sharesec").querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{shareSec=c.dataset.s;renderShareChips();refreshShare()}));
+  $("#shareper").innerHTML=PERK.filter(k=>k!=="ozel"||per==="ozel").map(k=>`<button class="chip" data-p="${k}" aria-pressed="${k===per}">${PL[PERK.indexOf(k)]}</button>`).join("");
+  $("#shareper").querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{per=c.dataset.p;ls.set("per",per);renderRapor();renderShareChips();refreshShare()}));
 }
 function setShareButtons(){
   const canFile=!inClaudeView&&!!(navigator.canShare&&shareBlob&&(()=>{try{return navigator.canShare({files:[shareFile()]})}catch(e){return false}})());
   $("#sharego").hidden=!(canFile||(inClaudeView&&dlCap));
-  $("#sharesave").hidden=inClaudeView&&!dlCap?true:inClaudeView;
+  $("#sharesave").hidden=inClaudeView;
 }
+async function refreshShare(){shareMsg("");$("#sharetxt").hidden=true;$("#shareimg").alt=`${t("shareAlt")}: ${secName(shareSec)}`;await drawCard(shareSec);setShareButtons()}
 let shareReturn=null;
-async function openShare(){
-  shareReturn=document.activeElement;
+async function openShare(sec){
+  shareSec=SECS.includes(sec)?sec:"ozet";shareReturn=document.activeElement;
   $("#sharesheet").hidden=false;document.body.style.overflow="hidden";
-  $("#sharex").setAttribute("aria-label",t("closeA"));shareMsg("");renderShareChips();
-  $("#shareimg").alt=t("shareAlt");
-  await drawCard();setShareButtons();
+  $("#sharex").setAttribute("aria-label",t("closeA"));renderShareChips();
   try{$("#sharex").focus({preventScroll:true})}catch(e){}
+  await refreshShare();
 }
 function closeShare(){$("#sharesheet").hidden=true;if($("#session").hidden&&$("#sheet").hidden)document.body.style.overflow="";if(shareReturn&&shareReturn.focus)shareReturn.focus()}
-$("#sharebtn").addEventListener("click",openShare);
+$("#sharebtn").addEventListener("click",()=>openShare("ozet"));
+document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",()=>openShare(b.dataset.share)));
 $("#sharex").addEventListener("click",closeShare);
 $("#sharebg").addEventListener("click",closeShare);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sharesheet").hidden)closeShare()});
 async function saveViaCap(){
-  try{await dlCap.save({filename:`${t("shareFile")}-${dk(new Date())}.png`,data:shareBlob});shareMsg(t("shareSaved"))}
+  try{await dlCap.save({filename:shareFile().name,data:shareBlob});shareMsg(t("shareSaved"))}
   catch(e){const c=e&&e.code;shareMsg(c==="declined"?"":c==="host_unavailable"?t("shareHostNo"):t("shareFail"))}
 }
 $("#sharego").addEventListener("click",()=>{
   if(!shareBlob)return;
   if(inClaudeView){if(dlCap)saveViaCap();return}
-  try{navigator.share({files:[shareFile()],title:t("brand"),text:shareText()}).catch(e=>{if(e&&e.name!=="AbortError")shareMsg(t("shareFail"))})}catch(e){shareMsg(t("shareFail"))}
+  try{navigator.share({files:[shareFile()],title:`${t("brand")} · ${secName(shareSec)}`,text:shareText(shareSec)}).catch(e=>{if(e&&e.name!=="AbortError")shareMsg(t("shareFail"))})}catch(e){shareMsg(t("shareFail"))}
 });
 $("#sharesave").addEventListener("click",()=>{
   if(!shareBlob)return;
-  if(inClaudeView&&dlCap){saveViaCap();return}
   const a=document.createElement("a");a.href=shareURL;a.download=shareFile().name;document.body.appendChild(a);a.click();a.remove();shareMsg(t("shareSaved"));
 });
 $("#sharecopy").addEventListener("click",()=>{
-  const txt=shareText(), ta=$("#sharetxt");
+  const txt=shareText(shareSec), ta=$("#sharetxt");
   const fallback=()=>{ta.hidden=false;ta.value=txt;ta.focus();ta.select();shareMsg(t("shareSelect"))};
   try{navigator.clipboard.writeText(txt).then(()=>{ta.hidden=true;shareMsg(t("shareCopied"))},fallback)}catch(e){fallback()}
 });
@@ -1815,7 +1910,7 @@ $("#sharecopy").addEventListener("click",()=>{
 function renderAll(){renderList();renderHiss();renderRapor();renderHome()}
 
 /* ---------- Sürüm etiketi ---------- */
-const VER="11 · 1.12.2026";
+const VER="12 · 1.12.2026";
 {
 }
 const _apply=applyLang;
